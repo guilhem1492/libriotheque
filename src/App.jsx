@@ -12,26 +12,46 @@ import Footer from "./components/Footer";
 import IndexAuthorsPage from "./pages/IndexAuthorsPage";
 
 function App() {
-  const [query, setQuery] = useState();
+  //const [query, setQuery] = useState();
   const [searchBarDisplay, setSearchBarDisplay] = useState("");
   const { theme } = useContext(ThemeContext);
 
   return (
     <div className={"App " + theme}>
-      <SearchBar setQuery={setQuery} searchBarDisplay={searchBarDisplay} />
+      {/* <SearchBar setQuery={setQuery} searchBarDisplay={searchBarDisplay} /> */}
+      <SearchBar searchBarDisplay={searchBarDisplay} />
 
       <Routes>
-        <Route path="/libriotheque" element={<HomePage setSearchBarDisplay={setSearchBarDisplay} />} />
+        <Route
+          path="/libriotheque"
+          element={<HomePage setSearchBarDisplay={setSearchBarDisplay} />}
+        />
         <Route
           path={"/libriotheque/ebooks/"}
-          element={<EbooksSearchPage query={query} setQuery={setQuery} setSearchBarDisplay={setSearchBarDisplay} />}
+          element={
+            <EbooksSearchPage
+              // query={query}
+              // setQuery={setQuery}
+              setSearchBarDisplay={setSearchBarDisplay}
+            />
+          }
         />
         <Route
           path="/libriotheque/ebooks/:ebookId"
-          element={<EbookDetailsPage setSearchBarDisplay={setSearchBarDisplay} />}
+          element={
+            <EbookDetailsPage setSearchBarDisplay={setSearchBarDisplay} />
+          }
         />
-        <Route path="/libriotheque/index/" element={<IndexAuthorsPage setSearchBarDisplay={setSearchBarDisplay} />} />
-        <Route path="*" element={<ErrorPage setSearchBarDisplay={setSearchBarDisplay} />} />
+        <Route
+          path="/libriotheque/index/"
+          element={
+            <IndexAuthorsPage setSearchBarDisplay={setSearchBarDisplay} />
+          }
+        />
+        <Route
+          path="*"
+          element={<ErrorPage setSearchBarDisplay={setSearchBarDisplay} />}
+        />
       </Routes>
 
       <Footer />

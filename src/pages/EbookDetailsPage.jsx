@@ -1,7 +1,6 @@
 import "./pages.css";
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-//import axios from "axios";
 
 function EbookDetailsPage({ setSearchBarDisplay }) {
   const [detailsFetching, setDetailsFetching] = useState(true);
@@ -10,16 +9,7 @@ function EbookDetailsPage({ setSearchBarDisplay }) {
 
   //console.log(ebookId);
 
-  //const apiUrl = `https://gutendex.com//books?ids=${ebookId}`;
   const apiUrl = `https://gutendex.com/books/?ids=${ebookId}`;
-
-  // useEffect(() => {
-  //   setSearchBarDisplay("display");
-  //   axios.get(apiUrl).then((response) => {
-  //     setFoundEbook(response.data.results[0]);
-  //     setDetailsFetching(false);
-  //   });
-  // }, []);
 
   useEffect(() => {
     setSearchBarDisplay("display");
@@ -32,7 +22,7 @@ function EbookDetailsPage({ setSearchBarDisplay }) {
         return response.json();
       })
       .then((data) => {
-        console.log(data); // Vérifie notamment data.results
+        //console.log(data); // Vérifie notamment data.results
         setFoundEbook(data.results[0] ?? null);
       })
       .catch((error) => {

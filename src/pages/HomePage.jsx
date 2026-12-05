@@ -1,6 +1,5 @@
 import "./pages.css";
 import { useState, useEffect } from "react";
-//import axios from "axios";
 import EbookCard from "../components/EbookCard";
 
 const apiUrl = "https://gutendex.com/books/?languages=fr";
@@ -8,41 +7,6 @@ const apiUrl = "https://gutendex.com/books/?languages=fr";
 function HomePage({ setSearchBarDisplay }) {
   const [homepagefetching, setHomepageFetching] = useState(true);
   const [popularEbooks, setPopularEbooks] = useState([]);
-
-  //let apiUrl = "https://gutendex.com//books?languages=fr&copyright=false,null";
-
-  // const getMostPopularEbooks = async () => {
-  //   try {
-  //     console.time("API");
-  //     let response = await axios.get(apiUrl);
-  //     response = response.data.results;
-  //     console.log(response);
-  //     console.timeEnd("API");
-
-  //     //response.forEach((ebook) => {
-  //     //if (
-  //     //!ebook.formats["image/jpeg"] ||
-  //     //!ebook.formats["application/epub+zip"]
-  //     //) {
-  //     //response.splice(response.indexOf(ebook), 1);
-  //     //}
-  //     //});
-
-  //     response = response.filter(
-  //       (ebook) =>
-  //         ebook.formats["image/jpeg"] && ebook.formats["application/epub+zip"],
-  //     );
-
-  //     const randomNum = Math.floor(Math.random() * 22);
-  //     console.log(randomNum);
-
-  //     setPopularEbooks(response.slice(randomNum, randomNum + 8));
-
-  //     setHomepageFetching(false);
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
 
   const getMostPopularEbooks = async () => {
     try {
