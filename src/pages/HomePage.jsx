@@ -1,39 +1,74 @@
 import "./pages.css";
 import { useState, useEffect } from "react";
-import axios from "axios";
+//import axios from "axios";
 import EbookCard from "../components/EbookCard";
 
-function HomePage({setSearchBarDisplay}) {
+const apiUrl = "https://gutendex.com/books/?languages=fr";
+
+function HomePage({ setSearchBarDisplay }) {
   const [homepagefetching, setHomepageFetching] = useState(true);
   const [popularEbooks, setPopularEbooks] = useState([]);
 
-  let apiUrl = "https://gutendex.com//books?languages=fr&copyright=false,null";
+  //let apiUrl = "https://gutendex.com//books?languages=fr&copyright=false,null";
+
+  // const getMostPopularEbooks = async () => {
+  //   try {
+  //     console.time("API");
+  //     let response = await axios.get(apiUrl);
+  //     response = response.data.results;
+  //     console.log(response);
+  //     console.timeEnd("API");
+
+  //     //response.forEach((ebook) => {
+  //     //if (
+  //     //!ebook.formats["image/jpeg"] ||
+  //     //!ebook.formats["application/epub+zip"]
+  //     //) {
+  //     //response.splice(response.indexOf(ebook), 1);
+  //     //}
+  //     //});
+
+  //     response = response.filter(
+  //       (ebook) =>
+  //         ebook.formats["image/jpeg"] && ebook.formats["application/epub+zip"],
+  //     );
+
+  //     const randomNum = Math.floor(Math.random() * 22);
+  //     console.log(randomNum);
+
+  //     setPopularEbooks(response.slice(randomNum, randomNum + 8));
+
+  //     setHomepageFetching(false);
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
   const getMostPopularEbooks = async () => {
     try {
-      let response = await axios.get(apiUrl);
-      response = response.data.results
-      //console.log(response);
-      
-      response.forEach((ebook) => {
-        if (!ebook.formats["image/jpeg"] || !ebook.formats["application/epub+zip"]) {
-          response.splice(response.indexOf(ebook), 1)
-        }
-      });
+      const response = await fetch(apiUrl);
 
-      const randomNum = Math.floor(Math.random() * 22)
-      //console.log(randomNum)
+      if (!response.ok) {
+        throw new Error(`Erreur HTTP : ${response.status}`);
+      }
 
-      setPopularEbooks(response.slice(randomNum, randomNum + 8));
-      
-      setHomepageFetching(false);
+      const data = await response.json();
+      const ebooks = data.results.filter(
+        (ebook) =>
+          ebook.formats["image/jpeg"] && ebook.formats["application/epub+zip"],
+      );
+
+      const randomNum = Math.floor(Math.random() * 22);
+      setPopularEbooks(ebooks.slice(randomNum, randomNum + 8));
     } catch (error) {
       console.error(error);
+    } finally {
+      setHomepageFetching(false);
     }
   };
 
   useEffect(() => {
-    setSearchBarDisplay("display")
+    setSearchBarDisplay("display");
     getMostPopularEbooks();
   }, []);
 
