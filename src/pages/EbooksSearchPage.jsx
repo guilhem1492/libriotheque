@@ -12,14 +12,15 @@ function EbooksSearchPage({ query, setQuery, setSearchBarDisplay }) {
   const [ebooksQuery] = useSearchParams();
 
   const apiQuery = ebooksQuery.get("search");
-  const apiUrl = `https://gutendex.com//books?languages=fr&copyright=false,null&search=${apiQuery}`;
+  //const apiUrl = `https://gutendex.com//books?languages=fr&copyright=false,null&search=${apiQuery}`;
+  const apiUrl = `https://gutendex.com//books/?languages=fr&search=${apiQuery}`;
 
-   useEffect(() => {
+  useEffect(() => {
     setQuery(apiQuery);
   }, [apiQuery]);
 
   useEffect(() => {
-    setSearchBarDisplay("display")
+    setSearchBarDisplay("display");
     getEbooks();
   }, [query]);
 
@@ -33,26 +34,32 @@ function EbooksSearchPage({ query, setQuery, setSearchBarDisplay }) {
       setEbooks([]);
       setNextEbooks([]);
       const response = await axios.get(apiUrl);
-      const results = response.data.results
+      const results = response.data.results;
 
       results.forEach((ebook) => {
-        if (!ebook.formats["image/jpeg"] || !ebook.formats["application/epub+zip"]) {
-          results.splice(results.indexOf(ebook), 1)
+        if (
+          !ebook.formats["image/jpeg"] ||
+          !ebook.formats["application/epub+zip"]
+        ) {
+          results.splice(results.indexOf(ebook), 1);
         }
       });
 
       //console.log(results);
-      
+
       setEbooks(results);
       setFetching(false);
       if (response.data.next !== null) {
         const apiNextPageUrl = response.data.next;
         const responseNext = await axios.get(apiNextPageUrl);
-        const responseNextResults = responseNext.data.results
+        const responseNextResults = responseNext.data.results;
 
         responseNextResults.forEach((ebook) => {
-          if (!ebook.formats["image/jpeg"] || !ebook.formats["application/epub+zip"]) {
-            responseNextResults.splice(responseNextResults.indexOf(ebook), 1)
+          if (
+            !ebook.formats["image/jpeg"] ||
+            !ebook.formats["application/epub+zip"]
+          ) {
+            responseNextResults.splice(responseNextResults.indexOf(ebook), 1);
           }
         });
 
@@ -70,14 +77,13 @@ function EbooksSearchPage({ query, setQuery, setSearchBarDisplay }) {
 
   return (
     <div>
-  
       {fetching && <p className="loading">Chargement...</p>}
       {!fetching && !ebooks.length && (
-        <p className="no-results">Aucun ebook ne correspond à votre recherche.</p>
+        <p className="no-results">
+          Aucun ebook ne correspond à votre recherche.
+        </p>
       )}
 
-      
-      
       <EbookCard ebooks={ebooks} />
 
       {nextEbooks.length && nextResults ? (
