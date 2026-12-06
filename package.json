@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "catalog:update": "node scripts/update-catalog.js",
     "deploy": "npm run build -- --base=/libriotheque/ && gh-pages -d dist"
   },
   "dependencies": {

@@ -1,40 +1,43 @@
 import "./pages.css";
 import { useState, useEffect } from "react";
 import EbookCard from "../components/EbookCard";
-
-const apiUrl = "https://gutendex.com/books/?languages=fr";
+import { getBookCatalog } from "../data/catalog";
 
 function HomePage({ setSearchBarDisplay }) {
-  const [homepagefetching, setHomepageFetching] = useState(true);
+  const [homepageFetching, setHomepageFetching] = useState(true);
+  const [catalogError, setCatalogError] = useState(false);
   const [popularEbooks, setPopularEbooks] = useState([]);
 
-  const getMostPopularEbooks = async () => {
-    try {
-      const response = await fetch(apiUrl);
-
-      if (!response.ok) {
-        throw new Error(`Erreur HTTP : ${response.status}`);
-      }
-
-      const data = await response.json();
-      const ebooks = data.results.filter(
-        (ebook) =>
-          ebook.formats["image/jpeg"] && ebook.formats["application/epub+zip"],
-      );
-
-      const randomNum = Math.floor(Math.random() * 22);
-      setPopularEbooks(ebooks.slice(randomNum, randomNum + 8));
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setHomepageFetching(false);
-    }
-  };
-
   useEffect(() => {
+    let active = true;
     setSearchBarDisplay("display");
-    getMostPopularEbooks();
-  }, []);
+
+    getBookCatalog()
+      .then((ebooks) => {
+        if (!active) {
+          return;
+        }
+
+        const maxStart = Math.max(0, ebooks.length - 8);
+        const randomStart = Math.floor(Math.random() * (maxStart + 1));
+        setPopularEbooks(ebooks.slice(randomStart, randomStart + 8));
+      })
+      .catch((error) => {
+        if (active) {
+          console.error(error);
+          setCatalogError(true);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setHomepageFetching(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [setSearchBarDisplay]);
 
   return (
     <div>
@@ -44,7 +47,13 @@ function HomePage({ setSearchBarDisplay }) {
         français, à télécharger.
       </p>
 
-      {homepagefetching && <p className="loading">Chargement...</p>}
+      {homepageFetching && <p className="loading">Chargement...</p>}
+
+      {catalogError && (
+        <p className="no-results" role="alert">
+          Le catalogue n’a pas pu être chargé.
+        </p>
+      )}
 
       <EbookCard ebooks={popularEbooks} />
     </div>

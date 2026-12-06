@@ -1,41 +1,60 @@
 import "./pages.css";
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
+import {
+  getBookCatalog,
+  handleBookCoverError,
+} from "../data/catalog";
 
 function EbookDetailsPage({ setSearchBarDisplay }) {
   const [detailsFetching, setDetailsFetching] = useState(true);
   const [foundEbook, setFoundEbook] = useState(null);
+  const [catalogError, setCatalogError] = useState(false);
   const { ebookId } = useParams();
 
-  //console.log(ebookId);
-
-  const apiUrl = `https://gutendex.com/books/?ids=${ebookId}`;
-
   useEffect(() => {
+    let active = true;
     setSearchBarDisplay("display");
+    setDetailsFetching(true);
+    setFoundEbook(null);
+    setCatalogError(false);
 
-    fetch(apiUrl)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Erreur HTTP : ${response.status}`);
+    getBookCatalog()
+      .then((books) => {
+        if (active) {
+          setFoundEbook(
+            books.find((ebook) => ebook.id === Number(ebookId)) ?? null,
+          );
         }
-        return response.json();
-      })
-      .then((data) => {
-        //console.log(data); // Vérifie notamment data.results
-        setFoundEbook(data.results[0] ?? null);
       })
       .catch((error) => {
-        console.error(error);
+        if (active) {
+          console.error(error);
+          setCatalogError(true);
+        }
       })
       .finally(() => {
-        setDetailsFetching(false);
+        if (active) {
+          setDetailsFetching(false);
+        }
       });
-  }, [apiUrl]);
+
+    return () => {
+      active = false;
+    };
+  }, [ebookId, setSearchBarDisplay]);
 
   return (
     <div className="ebook-details">
       {detailsFetching && <p className="loading">Chargement...</p>}
+      {catalogError && (
+        <p className="no-results" role="alert">
+          Le catalogue n’a pas pu être chargé.
+        </p>
+      )}
+      {!detailsFetching && !catalogError && !foundEbook && (
+        <p className="no-results">Cet ebook est absent du catalogue.</p>
+      )}
       {foundEbook?.id && (
         <div key={foundEbook.id} className="card-details">
           <div>
@@ -104,7 +123,11 @@ function EbookDetailsPage({ setSearchBarDisplay }) {
               </li>
             </ul>
           </div>
-          <img src={foundEbook.formats["image/jpeg"]} alt={foundEbook.title} />
+          <img
+            src={foundEbook.formats["image/jpeg"]}
+            alt={foundEbook.title}
+            onError={handleBookCoverError}
+          />
         </div>
       )}
     </div>

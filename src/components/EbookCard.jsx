@@ -1,5 +1,6 @@
 import "./components.css";
 import { Link } from "react-router-dom";
+import { handleBookCoverError } from "../data/catalog";
 
 const EbookCard = ({ ebooks }) => {
   return (
@@ -14,6 +15,7 @@ const EbookCard = ({ ebooks }) => {
                 alt={ebook.title}
                 loading="lazy"
                 decoding="async"
+                onError={handleBookCoverError}
               />
             </div>
           </Link>

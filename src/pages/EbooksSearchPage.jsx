@@ -1,113 +1,62 @@
 import "./pages.css";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import EbookCard from "../components/EbookCard";
-
-const fetchPage = async (url, signal) => {
-  const response = await fetch(url, { signal });
-
-  if (!response.ok) {
-    throw new Error(`Erreur HTTP : ${response.status}`);
-  }
-
-  return response.json();
-};
-
-const hasRequiredFormats = (ebook) =>
-  ebook.formats["image/jpeg"] && ebook.formats["application/epub+zip"];
+import { getBookCatalog, searchBookCatalog } from "../data/catalog";
 
 function EbooksSearchPage({ setSearchBarDisplay }) {
   const [ebooks, setEbooks] = useState([]);
-  const [nextPageUrl, setNextPageUrl] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(32);
   const [fetching, setFetching] = useState(true);
   const [fetchError, setFetchError] = useState(false);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [loadMoreError, setLoadMoreError] = useState(false);
   const [searchParams] = useSearchParams();
-  const requestController = useRef(null);
 
   const apiQuery = searchParams.get("search");
 
   useEffect(() => {
+    let active = true;
     setSearchBarDisplay("display");
 
     if (!apiQuery?.trim()) {
       setEbooks([]);
-      setNextPageUrl(null);
+      setVisibleCount(32);
       setFetchError(false);
-      setLoadMoreError(false);
       setFetching(false);
-      return;
+      return () => {
+        active = false;
+      };
     }
 
-    const controller = new AbortController();
-    requestController.current = controller;
+    setFetching(true);
+    setEbooks([]);
+    setVisibleCount(32);
+    setFetchError(false);
 
-    const loadEbooks = async () => {
-      setFetching(true);
-      setEbooks([]);
-      setNextPageUrl(null);
-      setFetchError(false);
-      setLoadingMore(false);
-      setLoadMoreError(false);
-
-      try {
-        const url = new URL("https://gutendex.com/books/");
-        url.search = new URLSearchParams({
-          languages: "fr",
-          search: apiQuery,
-        });
-
-        const data = await fetchPage(url, controller.signal);
-        setEbooks(data.results.filter(hasRequiredFormats));
-        setNextPageUrl(data.next);
-      } catch (error) {
-        if (!controller.signal.aborted) {
+    getBookCatalog()
+      .then((books) => {
+        if (active) {
+          setEbooks(searchBookCatalog(books, apiQuery));
+        }
+      })
+      .catch((error) => {
+        if (active) {
           console.error(error);
           setFetchError(true);
         }
-      } finally {
-        if (!controller.signal.aborted) {
+      })
+      .finally(() => {
+        if (active) {
           setFetching(false);
         }
-      }
+      });
+
+    return () => {
+      active = false;
     };
-
-    loadEbooks();
-
-    return () => controller.abort();
   }, [apiQuery, setSearchBarDisplay]);
 
-  const handleLoadMore = async () => {
-    const controller = requestController.current;
-    if (!nextPageUrl || !controller || loadingMore) {
-      return;
-    }
-
-    setLoadingMore(true);
-    setLoadMoreError(false);
-
-    try {
-      const data = await fetchPage(nextPageUrl, controller.signal);
-      if (controller.signal.aborted) {
-        return;
-      }
-
-      setEbooks((currentEbooks) => [
-        ...currentEbooks,
-        ...data.results.filter(hasRequiredFormats),
-      ]);
-      setNextPageUrl(data.next);
-    } catch (error) {
-      if (!controller.signal.aborted) {
-        console.error(error);
-        setLoadMoreError(true);
-      }
-    } finally {
-      if (!controller.signal.aborted) {
-        setLoadingMore(false);
-      }
-    }
+  const handleLoadMore = () => {
+    setVisibleCount((currentCount) => currentCount + 32);
   };
 
   return (
@@ -116,31 +65,21 @@ function EbooksSearchPage({ setSearchBarDisplay }) {
 
       {!fetching && fetchError && (
         <p className="no-results" role="alert">
-          Une erreur est survenue pendant le chargement des ebooks.
+          Le catalogue n’a pas pu être chargé.
         </p>
       )}
 
-      {!fetching && !fetchError && !ebooks.length && !nextPageUrl && (
+      {!fetching && !fetchError && !ebooks.length && (
         <p className="no-results">
           Aucun ebook ne correspond à votre recherche.
         </p>
       )}
 
-      <EbookCard ebooks={ebooks} />
+      <EbookCard ebooks={ebooks.slice(0, visibleCount)} />
 
-      {loadMoreError && (
-        <p className="no-results" role="alert">
-          Une erreur est survenue pendant le chargement des résultats suivants.
-        </p>
-      )}
-
-      {nextPageUrl && (
-        <button
-          className="more-results-button"
-          onClick={handleLoadMore}
-          disabled={loadingMore}
-        >
-          {loadingMore ? "Chargement..." : "Afficher plus de résultats"}
+      {visibleCount < ebooks.length && (
+        <button className="more-results-button" onClick={handleLoadMore}>
+          Afficher plus de résultats
         </button>
       )}
     </div>
