@@ -30,12 +30,12 @@ const SearchAuthorsBar = ({ setFilteredAuthors, setFetching }) => {
     <div className={"search-bar " + theme}>
      <BackButton />
 
-      <h2 className="libriotheque" to="/libriotheque">
+      <h2 className="libriotheque">
         Libriothèque
       </h2>
 
       <div id="search-container">
-      <Link id="accueil" to="/libriotheque">
+      <Link id="accueil" to="/">
         Accueil
       </Link>
       

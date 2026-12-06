@@ -18,7 +18,7 @@ const SearchBar = ({ searchBarDisplay }) => {
     e.preventDefault();
     if (input.trim()) {
       navigate(
-        `/libriotheque/ebooks/?${new URLSearchParams({
+        `/ebooks/?${new URLSearchParams({
           search: input.trim(),
         })}`,
       );
@@ -33,17 +33,16 @@ const SearchBar = ({ searchBarDisplay }) => {
       <div className={"search-bar " + theme}>
         <BackButton />
 
-        {location.pathname === "/libriotheque" ||
-        location.pathname === "/libriotheque/" ? (
+        {location.pathname === "/" ? (
           <h2 className="libriotheque">Libriothèque</h2>
         ) : (
-          <Link id="libriotheque-link" to="/libriotheque">
+          <Link id="libriotheque-link" to="/">
             Libriothèque
           </Link>
         )}
 
         <div id="search-container">
-          <Link id="index" to="/libriotheque/index">
+          <Link id="index" to="/index">
             Index
           </Link>
           <form id="search-form" onSubmit={handleSubmit}>

@@ -8,7 +8,7 @@ import { ThemeProviderWrapper } from "./context/theme.context";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <>
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       <ThemeProviderWrapper>
         <App />
       </ThemeProviderWrapper>

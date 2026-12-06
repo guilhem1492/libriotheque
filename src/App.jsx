@@ -23,11 +23,11 @@ function App() {
 
       <Routes>
         <Route
-          path="/libriotheque"
+          path="/"
           element={<HomePage setSearchBarDisplay={setSearchBarDisplay} />}
         />
         <Route
-          path={"/libriotheque/ebooks/"}
+          path="/ebooks/"
           element={
             <EbooksSearchPage
               // query={query}
@@ -37,13 +37,13 @@ function App() {
           }
         />
         <Route
-          path="/libriotheque/ebooks/:ebookId"
+          path="/ebooks/:ebookId"
           element={
             <EbookDetailsPage setSearchBarDisplay={setSearchBarDisplay} />
           }
         />
         <Route
-          path="/libriotheque/index/"
+          path="/index/"
           element={
             <IndexAuthorsPage setSearchBarDisplay={setSearchBarDisplay} />
           }
