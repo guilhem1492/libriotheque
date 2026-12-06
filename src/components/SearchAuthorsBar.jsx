@@ -1,54 +1,40 @@
 import "./components.css";
-import { useState, useContext, useEffect } from "react";
+import { useState, useContext } from "react";
 import { ThemeContext } from "../context/theme.context";
 import { Link } from "react-router-dom";
 import BackButton from "../components/BackButton";
-import authors from "../../authors.json";
 
-const SearchAuthorsBar = ({ setFilteredAuthors, setFetching }) => {
+const SearchAuthorsBar = ({ setSearchQuery }) => {
   const [authorSearched, setAuthorSearched] = useState("");
   const { theme, toggleTheme } = useContext(ThemeContext);
 
-
   const handleChange = (e) => {
-    e.preventDefault();
-    setAuthorSearched(e.target.value)
+    setAuthorSearched(e.target.value);
+    setSearchQuery(e.target.value);
   };
 
-  useEffect(() => {
-    
-    if (!authorSearched.length) {
-      setFilteredAuthors(authors)
-    } else {
-      setFilteredAuthors(authors.filter(a => a.name.toLowerCase().includes(authorSearched.toLowerCase().trim())))
-      setFetching(false)
-    }
-    }, [authorSearched]);
-  
-  
   return (
     <div className={"search-bar " + theme}>
-     <BackButton />
+      <BackButton />
 
-      <h2 className="libriotheque">
-        Libriothèque
-      </h2>
+      <h2 className="libriotheque">Libriothèque</h2>
 
       <div id="search-container">
-      <Link id="accueil" to="/">
-        Accueil
-      </Link>
-      
-      <input id="search-author-input"
+        <Link id="accueil" to="/">
+          Accueil
+        </Link>
+
+        <input
+          id="search-author-input"
           type="text"
           placeholder="Nom de l'auteur(e) ?"
           onChange={handleChange}
           value={authorSearched}
         />
 
-      <button className="theme-btn" onClick={toggleTheme}>
-        {theme === "light" ? "🌙" : "🔆"}
-      </button>
+        <button className="theme-btn" onClick={toggleTheme}>
+          {theme === "light" ? "🌙" : "🔆"}
+        </button>
       </div>
     </div>
   );

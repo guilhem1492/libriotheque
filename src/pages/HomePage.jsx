@@ -43,7 +43,7 @@ function HomePage({ setSearchBarDisplay }) {
     <div>
       <h1>Bienvenue à la LIBRIOTHÈQUE</h1>
       <p id="intro">
-        Bibliothèque numérique proposant plus de 3600 ebooks gratuits, en
+        Bibliothèque numérique proposant plus de 4000 ebooks gratuits, en
         français, à télécharger.
       </p>
 
