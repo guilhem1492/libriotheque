@@ -1,41 +1,43 @@
 import "./pages.css";
 import { useState, useEffect } from "react";
-import axios from "axios";
 import EbookCard from "../components/EbookCard";
+import { getBookCatalog } from "../data/catalog";
 
-function HomePage({setSearchBarDisplay}) {
-  const [homepagefetching, setHomepageFetching] = useState(true);
+function HomePage({ setSearchBarDisplay }) {
+  const [homepageFetching, setHomepageFetching] = useState(true);
+  const [catalogError, setCatalogError] = useState(false);
   const [popularEbooks, setPopularEbooks] = useState([]);
 
-  let apiUrl = "https://gutendex.com//books?languages=fr&copyright=false,null";
+  useEffect(() => {
+    let active = true;
+    setSearchBarDisplay("display");
 
-  const getMostPopularEbooks = async () => {
-    try {
-      let response = await axios.get(apiUrl);
-      response = response.data.results
-      //console.log(response);
-      
-      response.forEach((ebook) => {
-        if (!ebook.formats["image/jpeg"] || !ebook.formats["application/epub+zip"]) {
-          response.splice(response.indexOf(ebook), 1)
+    getBookCatalog()
+      .then((ebooks) => {
+        if (!active) {
+          return;
+        }
+
+        const maxStart = Math.max(0, ebooks.length - 8);
+        const randomStart = Math.floor(Math.random() * (maxStart + 1));
+        setPopularEbooks(ebooks.slice(randomStart, randomStart + 8));
+      })
+      .catch((error) => {
+        if (active) {
+          console.error(error);
+          setCatalogError(true);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setHomepageFetching(false);
         }
       });
 
-      const randomNum = Math.floor(Math.random() * 22)
-      //console.log(randomNum)
-
-      setPopularEbooks(response.slice(randomNum, randomNum + 8));
-      
-      setHomepageFetching(false);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
-    setSearchBarDisplay("display")
-    getMostPopularEbooks();
-  }, []);
+    return () => {
+      active = false;
+    };
+  }, [setSearchBarDisplay]);
 
   return (
     <div>
@@ -45,7 +47,13 @@ function HomePage({setSearchBarDisplay}) {
         français, à télécharger.
       </p>
 
-      {homepagefetching && <p className="loading">Chargement...</p>}
+      {homepageFetching && <p className="loading">Chargement...</p>}
+
+      {catalogError && (
+        <p className="no-results" role="alert">
+          Le catalogue n’a pas pu être chargé.
+        </p>
+      )}
 
       <EbookCard ebooks={popularEbooks} />
     </div>

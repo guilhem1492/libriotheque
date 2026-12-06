@@ -23,7 +23,7 @@ const IndexAuthorsPage = ({setSearchBarDisplay}) => {
 
     {filteredAuthors.map((author) => {
         return (
-          <Link to={`/libriotheque/ebooks/?search=${author.name}`} key={author.name}>
+          <Link to={`/ebooks/?search=${author.name}`} key={author.name}>
           <p id="author-line">{author.name} ({!author.birth_year ? "?" : author.birth_year} – {!author.death_year ? "?" : author.death_year})</p>
           </Link>
         );

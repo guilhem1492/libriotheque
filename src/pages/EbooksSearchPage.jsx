@@ -2,93 +2,85 @@ import "./pages.css";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import EbookCard from "../components/EbookCard";
-import axios from "axios";
+import { getBookCatalog, searchBookCatalog } from "../data/catalog";
 
-function EbooksSearchPage({ query, setQuery, setSearchBarDisplay }) {
+function EbooksSearchPage({ setSearchBarDisplay }) {
   const [ebooks, setEbooks] = useState([]);
-  const [nextEbooks, setNextEbooks] = useState([]);
+  const [visibleCount, setVisibleCount] = useState(32);
   const [fetching, setFetching] = useState(true);
-  const [nextResults, setNextResults] = useState(false);
-  const [ebooksQuery] = useSearchParams();
+  const [fetchError, setFetchError] = useState(false);
+  const [searchParams] = useSearchParams();
 
-  const apiQuery = ebooksQuery.get("search");
-  const apiUrl = `https://gutendex.com//books?languages=fr&copyright=false,null&search=${apiQuery}`;
-
-   useEffect(() => {
-    setQuery(apiQuery);
-  }, [apiQuery]);
+  const apiQuery = searchParams.get("search");
 
   useEffect(() => {
-    setSearchBarDisplay("display")
-    getEbooks();
-  }, [query]);
+    let active = true;
+    setSearchBarDisplay("display");
 
-  // useEffect(() => {
-  //   window.scrollTo(0, 0);
-  // }, [ebooks]);
-
-  const getEbooks = async () => {
-    try {
-      setFetching(true);
+    if (!apiQuery?.trim()) {
       setEbooks([]);
-      setNextEbooks([]);
-      const response = await axios.get(apiUrl);
-      const results = response.data.results
+      setVisibleCount(32);
+      setFetchError(false);
+      setFetching(false);
+      return () => {
+        active = false;
+      };
+    }
 
-      results.forEach((ebook) => {
-        if (!ebook.formats["image/jpeg"] || !ebook.formats["application/epub+zip"]) {
-          results.splice(results.indexOf(ebook), 1)
+    setFetching(true);
+    setEbooks([]);
+    setVisibleCount(32);
+    setFetchError(false);
+
+    getBookCatalog()
+      .then((books) => {
+        if (active) {
+          setEbooks(searchBookCatalog(books, apiQuery));
+        }
+      })
+      .catch((error) => {
+        if (active) {
+          console.error(error);
+          setFetchError(true);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setFetching(false);
         }
       });
 
-      //console.log(results);
-      
-      setEbooks(results);
-      setFetching(false);
-      if (response.data.next !== null) {
-        const apiNextPageUrl = response.data.next;
-        const responseNext = await axios.get(apiNextPageUrl);
-        const responseNextResults = responseNext.data.results
+    return () => {
+      active = false;
+    };
+  }, [apiQuery, setSearchBarDisplay]);
 
-        responseNextResults.forEach((ebook) => {
-          if (!ebook.formats["image/jpeg"] || !ebook.formats["application/epub+zip"]) {
-            responseNextResults.splice(responseNextResults.indexOf(ebook), 1)
-          }
-        });
-
-        setNextEbooks(responseNextResults);
-        setNextResults(true);
-      }
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  const handleClick = () => {
-    setNextResults((current) => !current);
+  const handleLoadMore = () => {
+    setVisibleCount((currentCount) => currentCount + 32);
   };
 
   return (
     <div>
-  
       {fetching && <p className="loading">Chargement...</p>}
-      {!fetching && !ebooks.length && (
-        <p className="no-results">Aucun ebook ne correspond à votre recherche.</p>
+
+      {!fetching && fetchError && (
+        <p className="no-results" role="alert">
+          Le catalogue n’a pas pu être chargé.
+        </p>
       )}
 
-      
-      
-      <EbookCard ebooks={ebooks} />
+      {!fetching && !fetchError && !ebooks.length && (
+        <p className="no-results">
+          Aucun ebook ne correspond à votre recherche.
+        </p>
+      )}
 
-      {nextEbooks.length && nextResults ? (
-        <button className="more-results-button" onClick={handleClick}>
+      <EbookCard ebooks={ebooks.slice(0, visibleCount)} />
+
+      {visibleCount < ebooks.length && (
+        <button className="more-results-button" onClick={handleLoadMore}>
           Afficher plus de résultats
         </button>
-      ) : null}
-      {!nextResults && (
-        <div id="more-results">
-          <EbookCard ebooks={nextEbooks} />
-        </div>
       )}
     </div>
   );

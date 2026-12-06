@@ -1,7 +1,8 @@
 /* SearchBar, SearchAuthorsBar */
 
 .search-bar {
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px,
+  box-shadow:
+    rgba(0, 0, 0, 0.16) 0px 10px 36px 0px,
     rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
   border-bottom: 1px solid plum;
   position: fixed;
@@ -35,6 +36,18 @@
   z-index: 1;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (min-width: 480px) {
   .search-bar input {
     width: 280px;
@@ -52,7 +65,8 @@
   text-shadow: 1.5px 1.5px plum;
 }
 
-.libriotheque, #libriotheque-link {
+.libriotheque,
+#libriotheque-link {
   margin: 0;
   font-family: "Library3am", Arial, Helvetica, sans-serif;
   font-size: 1.6rem;
@@ -71,7 +85,9 @@
   text-align: left;
 }
 
-#libriotheque-link:hover, #index:hover, #accueil:hover {
+#libriotheque-link:hover,
+#index:hover,
+#accueil:hover {
   color: magenta;
 }
 

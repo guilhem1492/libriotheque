@@ -5,12 +5,7 @@ const BackButton = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  //console.log(location.pathname);
-
-  if (
-    location.pathname === "/libriotheque" ||
-    location.pathname === "/libriotheque/"
-  ) {
+  if (location.pathname === "/") {
     return null;
   } else {
     return (

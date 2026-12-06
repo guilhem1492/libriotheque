@@ -4,63 +4,70 @@ import { ThemeContext } from "./../context/theme.context";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import BackButton from "../components/BackButton";
 
-const SearchBar = ({ setQuery, searchBarDisplay }) => {
+const SearchBar = ({ searchBarDisplay }) => {
   const [input, setInput] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
   const { theme, toggleTheme } = useContext(ThemeContext);
 
   const handleChange = (e) => {
-    e.preventDefault();
     setInput(e.target.value);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (input.length > 0) {
-      setQuery(input);
-      navigate(`/libriotheque/ebooks/?search=${input}`);
+    if (input.trim()) {
+      navigate(
+        `/ebooks/?${new URLSearchParams({
+          search: input.trim(),
+        })}`,
+      );
       setInput("");
     }
   };
 
-  if (searchBarDisplay === 'notDisplay') {
+  if (searchBarDisplay === "notDisplay") {
     return null;
-} else {
-  
-  return (
-    <div className={"search-bar " + theme}>
-       <BackButton />
+  } else {
+    return (
+      <div className={"search-bar " + theme}>
+        <BackButton />
 
-{location.pathname === "/libriotheque" || location.pathname === "/libriotheque/" ? <h2 className="libriotheque">
-        Libriothèque
-      </h2> : <Link id="libriotheque-link" to="/libriotheque">
-        Libriothèque
-      </Link> }
+        {location.pathname === "/" ? (
+          <h2 className="libriotheque">Libriothèque</h2>
+        ) : (
+          <Link id="libriotheque-link" to="/">
+            Libriothèque
+          </Link>
+        )}
 
-      <div id="search-container">
-      <Link id="index" to="/libriotheque/index">
-        Index
-      </Link>
-      <form id="search-form" onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Titre ? Auteur(e) ?"
-          onChange={handleChange}
-          value={input}
-        />
-        <button id="search-button" type="submit">
-          🔎
-        </button>
-      </form>
+        <div id="search-container">
+          <Link id="index" to="/index">
+            Index
+          </Link>
+          <form id="search-form" onSubmit={handleSubmit}>
+            <label className="sr-only" htmlFor="search-input">
+              Rechercher un livre ou un auteur
+            </label>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Titre ? Auteur(e) ?"
+              onChange={handleChange}
+              value={input}
+            />
+            <button id="search-button" type="submit">
+              🔎
+            </button>
+          </form>
 
-      <button className="theme-btn" onClick={toggleTheme}>
-        {theme === "light" ? "🌙" : "🔆"}
-      </button>
+          <button className="theme-btn" onClick={toggleTheme}>
+            {theme === "light" ? "🌙" : "🔆"}
+          </button>
+        </div>
       </div>
-    </div>
-  );
-}
+    );
+  }
 };
 
 export default SearchBar;

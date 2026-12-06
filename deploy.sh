@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 set -e
-npm run build
+npm run build -- --base=/libriotheque/
 cd dist
 
 echo > .nojekyll
