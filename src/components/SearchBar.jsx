@@ -46,7 +46,11 @@ const SearchBar = ({ searchBarDisplay }) => {
             Index
           </Link>
           <form id="search-form" onSubmit={handleSubmit}>
+            <label className="sr-only" htmlFor="search-input">
+              Rechercher un livre ou un auteur
+            </label>
             <input
+              id="search-input"
               type="text"
               placeholder="Titre ? Auteur(e) ?"
               onChange={handleChange}
