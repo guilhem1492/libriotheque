@@ -24,6 +24,9 @@ const SearchAuthorsBar = ({ setSearchQuery }) => {
           Accueil
         </Link>
 
+        <label className="sr-only" htmlFor="search-author-input">
+          Rechercher un auteur
+        </label>
         <input
           id="search-author-input"
           type="text"

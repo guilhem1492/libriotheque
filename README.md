@@ -1,6 +1,6 @@
 # Libriothèque
 
-Bibliothèque numérique proposant plus de 3600 ebooks gratuits, en langue française, à télécharger. Vous pouvez chercher des livres en saisissant un titre ou le nom d'un auteur dans la barre de recherche. Les ebooks sont disponibles en trois formats : HTML, EPUB et MOBI. Les données sont fournies par l'API de Gutenberg.org. Le site est conçu pour tous les écrans, du mobile 5 pouces au PC ou Mac de plus de 20 pouces.
+Bibliothèque numérique proposant plus de 4 000 ebooks gratuits en français. Vous pouvez rechercher un livre par son titre ou le nom d’un auteur. Les ebooks sont disponibles en trois formats : HTML, EPUB et MOBI. L’application est conçue pour tous les écrans, du mobile au PC.
 
 # Démo
 
@@ -8,14 +8,17 @@ https://guilhem1492.github.io/libriotheque
 
 # Stack technique
 
-React, JavaScript, HTML5 & CSS3, Axios.
+React, JavaScript, Vite, HTML5 et CSS3.
 
 # Catalogue local
 
-L’application utilise un catalogue statique de métadonnées françaises, ce qui
-permet de chercher des livres sans attendre une réponse de l’API Gutendex. Les
-couvertures et les fichiers de livres restent hébergés par Project Gutenberg.
-Le catalogue est généré depuis le [flux CSV officiel](https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv.gz),
+L’application charge les métadonnées depuis le fichier JSON local
+[public/books-fr.json](public/books-fr.json), déployé avec le site. Les recherches
+ne font donc pas de requêtes directes à l’API Gutendex. Les couvertures et les
+fichiers des livres restent hébergés par Project Gutenberg.
+
+Le catalogue est généré depuis le
+[flux CSV officiel de Project Gutenberg](https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv.gz),
 mis à jour chaque semaine par Project Gutenberg.
 
 Pour régénérer le catalogue manuellement :
@@ -24,11 +27,10 @@ Pour régénérer le catalogue manuellement :
 npm run catalog:update
 ```
 
-Le workflow GitHub Actions synchronise le catalogue chaque semaine sur
-`guilhem` et `gh-pages`. Comme la branche par défaut du dépôt est `master`, le
-workflow doit être intégré à `master` pour que la planification soit activée.
+Le workflow GitHub Actions synchronise automatiquement le catalogue chaque
+semaine sur les branches `guilhem` et `gh-pages`.
 
 # Source
 
-JSON web API for Project Gutenberg ebook metadata :
-https://gutendex.com/
+Catalogue officiel de Project Gutenberg :
+https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv.gz
