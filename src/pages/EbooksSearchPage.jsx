@@ -1,15 +1,30 @@
 import "./pages.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import EbookCard from "../components/EbookCard";
 
+const fetchPage = async (url, signal) => {
+  const response = await fetch(url, { signal });
+
+  if (!response.ok) {
+    throw new Error(`Erreur HTTP : ${response.status}`);
+  }
+
+  return response.json();
+};
+
+const hasRequiredFormats = (ebook) =>
+  ebook.formats["image/jpeg"] && ebook.formats["application/epub+zip"];
+
 function EbooksSearchPage({ setSearchBarDisplay }) {
   const [ebooks, setEbooks] = useState([]);
-  const [nextEbooks, setNextEbooks] = useState([]);
+  const [nextPageUrl, setNextPageUrl] = useState(null);
   const [fetching, setFetching] = useState(true);
-  const [nextResults, setNextResults] = useState(false);
   const [fetchError, setFetchError] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadMoreError, setLoadMoreError] = useState(false);
   const [searchParams] = useSearchParams();
+  const requestController = useRef(null);
 
   const apiQuery = searchParams.get("search");
 
@@ -18,36 +33,23 @@ function EbooksSearchPage({ setSearchBarDisplay }) {
 
     if (!apiQuery?.trim()) {
       setEbooks([]);
-      setNextEbooks([]);
-      setNextResults(false);
+      setNextPageUrl(null);
       setFetchError(false);
+      setLoadMoreError(false);
       setFetching(false);
       return;
     }
 
     const controller = new AbortController();
+    requestController.current = controller;
 
     const loadEbooks = async () => {
       setFetching(true);
       setEbooks([]);
-      setNextEbooks([]);
-      setNextResults(false);
+      setNextPageUrl(null);
       setFetchError(false);
-
-      const fetchPage = async (url) => {
-        const response = await fetch(url, {
-          signal: controller.signal,
-        });
-
-        if (!response.ok) {
-          throw new Error(`Erreur HTTP : ${response.status}`);
-        }
-
-        return response.json();
-      };
-
-      const hasRequiredFormats = (ebook) =>
-        ebook.formats["image/jpeg"] && ebook.formats["application/epub+zip"];
+      setLoadingMore(false);
+      setLoadMoreError(false);
 
       try {
         const url = new URL("https://gutendex.com/books/");
@@ -56,14 +58,9 @@ function EbooksSearchPage({ setSearchBarDisplay }) {
           search: apiQuery,
         });
 
-        const data = await fetchPage(url);
+        const data = await fetchPage(url, controller.signal);
         setEbooks(data.results.filter(hasRequiredFormats));
-
-        if (data.next) {
-          const nextData = await fetchPage(data.next);
-          setNextEbooks(nextData.results.filter(hasRequiredFormats));
-          setNextResults(true);
-        }
+        setNextPageUrl(data.next);
       } catch (error) {
         if (!controller.signal.aborted) {
           console.error(error);
@@ -81,8 +78,36 @@ function EbooksSearchPage({ setSearchBarDisplay }) {
     return () => controller.abort();
   }, [apiQuery, setSearchBarDisplay]);
 
-  const handleClick = () => {
-    setNextResults((current) => !current);
+  const handleLoadMore = async () => {
+    const controller = requestController.current;
+    if (!nextPageUrl || !controller || loadingMore) {
+      return;
+    }
+
+    setLoadingMore(true);
+    setLoadMoreError(false);
+
+    try {
+      const data = await fetchPage(nextPageUrl, controller.signal);
+      if (controller.signal.aborted) {
+        return;
+      }
+
+      setEbooks((currentEbooks) => [
+        ...currentEbooks,
+        ...data.results.filter(hasRequiredFormats),
+      ]);
+      setNextPageUrl(data.next);
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        console.error(error);
+        setLoadMoreError(true);
+      }
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoadingMore(false);
+      }
+    }
   };
 
   return (
@@ -95,7 +120,7 @@ function EbooksSearchPage({ setSearchBarDisplay }) {
         </p>
       )}
 
-      {!fetching && !fetchError && !ebooks.length && !nextEbooks.length && (
+      {!fetching && !fetchError && !ebooks.length && !nextPageUrl && (
         <p className="no-results">
           Aucun ebook ne correspond à votre recherche.
         </p>
@@ -103,16 +128,20 @@ function EbooksSearchPage({ setSearchBarDisplay }) {
 
       <EbookCard ebooks={ebooks} />
 
-      {nextEbooks.length > 0 && nextResults && (
-        <button className="more-results-button" onClick={handleClick}>
-          Afficher plus de résultats
-        </button>
+      {loadMoreError && (
+        <p className="no-results" role="alert">
+          Une erreur est survenue pendant le chargement des résultats suivants.
+        </p>
       )}
 
-      {!nextResults && (
-        <div id="more-results">
-          <EbookCard ebooks={nextEbooks} />
-        </div>
+      {nextPageUrl && (
+        <button
+          className="more-results-button"
+          onClick={handleLoadMore}
+          disabled={loadingMore}
+        >
+          {loadingMore ? "Chargement..." : "Afficher plus de résultats"}
+        </button>
       )}
     </div>
   );
