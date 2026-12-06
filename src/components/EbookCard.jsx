@@ -9,7 +9,12 @@ const EbookCard = ({ ebooks }) => {
           <Link key={ebook.id} to={`/ebooks/${ebook.id}`}>
             <div className="card">
               {!ebook.authors.length ? <p></p> : <p>{ebook.authors[0].name}</p>}
-              <img src={ebook.formats["image/jpeg"]} alt={ebook.title} />
+              <img
+                src={ebook.formats["image/jpeg"]}
+                alt={ebook.title}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </Link>
         );
