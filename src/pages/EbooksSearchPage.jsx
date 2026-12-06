@@ -2,6 +2,7 @@ import "./pages.css";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import EbookCard from "../components/EbookCard";
+import { createGutendexUrl, getNextGutendexUrl } from "../api/gutendex";
 
 function EbooksSearchPage({ setSearchBarDisplay }) {
   const [ebooks, setEbooks] = useState([]);
@@ -50,8 +51,7 @@ function EbooksSearchPage({ setSearchBarDisplay }) {
         ebook.formats["image/jpeg"] && ebook.formats["application/epub+zip"];
 
       try {
-        const url = new URL("https://gutendex.com/books/");
-        url.search = new URLSearchParams({
+        const url = createGutendexUrl({
           languages: "fr",
           search: apiQuery,
         });
@@ -60,7 +60,7 @@ function EbooksSearchPage({ setSearchBarDisplay }) {
         setEbooks(data.results.filter(hasRequiredFormats));
 
         if (data.next) {
-          const nextData = await fetchPage(data.next);
+          const nextData = await fetchPage(getNextGutendexUrl(data.next));
           setNextEbooks(nextData.results.filter(hasRequiredFormats));
           setNextResults(true);
         }

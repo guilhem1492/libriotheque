@@ -1,8 +1,9 @@
 import "./pages.css";
 import { useState, useEffect } from "react";
 import EbookCard from "../components/EbookCard";
+import { createGutendexUrl } from "../api/gutendex";
 
-const apiUrl = "https://gutendex.com/books/?languages=fr";
+const apiUrl = createGutendexUrl({ languages: "fr" });
 
 function HomePage({ setSearchBarDisplay }) {
   const [homepagefetching, setHomepageFetching] = useState(true);

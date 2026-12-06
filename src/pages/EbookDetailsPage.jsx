@@ -1,6 +1,7 @@
 import "./pages.css";
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { createGutendexUrl } from "../api/gutendex";
 
 function EbookDetailsPage({ setSearchBarDisplay }) {
   const [detailsFetching, setDetailsFetching] = useState(true);
@@ -9,7 +10,7 @@ function EbookDetailsPage({ setSearchBarDisplay }) {
 
   //console.log(ebookId);
 
-  const apiUrl = `https://gutendex.com/books/?ids=${ebookId}`;
+  const apiUrl = createGutendexUrl({ ids: ebookId });
 
   useEffect(() => {
     setSearchBarDisplay("display");
