@@ -4,6 +4,8 @@ Bibliothèque numérique proposant plus de 4 000 ebooks gratuits en français. V
 
 # Démo
 
+https://libriotheque.vercel.app/
+
 https://guilhem1492.github.io/libriotheque
 
 # Stack technique
