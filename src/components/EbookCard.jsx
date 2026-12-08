@@ -13,6 +13,8 @@ const EbookCard = ({ ebooks }) => {
               <img
                 src={ebook.formats["image/jpeg"]}
                 alt={ebook.title}
+                width="180"
+                height="270"
                 loading="lazy"
                 decoding="async"
                 onError={handleBookCoverError}

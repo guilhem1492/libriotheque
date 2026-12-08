@@ -18,9 +18,12 @@ function HomePage({ setSearchBarDisplay }) {
           return;
         }
 
-        const maxStart = Math.max(0, ebooks.length - 8);
+        const eligibleEbooks = ebooks.filter(
+          (ebook) => !ebook.authors.some((author) => author.name === "Various"),
+        );
+        const maxStart = Math.max(0, eligibleEbooks.length - 8);
         const randomStart = Math.floor(Math.random() * (maxStart + 1));
-        setPopularEbooks(ebooks.slice(randomStart, randomStart + 8));
+        setPopularEbooks(eligibleEbooks.slice(randomStart, randomStart + 8));
       })
       .catch((error) => {
         if (active) {

@@ -32,6 +32,35 @@ function translateAuthorRoles(name) {
   });
 }
 
+function getAuthorDisplay(author) {
+  const lifespan = author.name.match(
+    /(?:^|,\s*|\s+|\()([0-9]{1,4}\??(?:\s+BCE)?)\s*[-–—]\s*([0-9]{1,4}\??(?:\s+BCE)?)?/,
+  );
+  let name = lifespan
+    ? author.name.replace(lifespan[0], "").trim().replace(/,\s*$/, "")
+    : author.name;
+
+  if (lifespan?.[0].startsWith("(")) {
+    name = name
+      .replace(/^\s*:\s*/, ": ")
+      .replace(/\)\s*$/, "")
+      .replace(/\s+:/, ":");
+  }
+  name = name.trim();
+
+  const leadingRoles = name.match(/^((?:\[[^\]]+\]\s*)+)(.+)$/);
+
+  if (leadingRoles) {
+    name = `${leadingRoles[2].trim()} ${leadingRoles[1].trim()}`;
+  }
+
+  return {
+    name: translateAuthorRoles(name),
+    birthYear: author.birth_year ?? lifespan?.[1],
+    deathYear: author.death_year ?? lifespan?.[2],
+  };
+}
+
 const IndexAuthorsPage = ({ setSearchBarDisplay }) => {
   const [authors, setAuthors] = useState([]);
   const [authorQuery, setAuthorQuery] = useState("");
@@ -58,9 +87,7 @@ const IndexAuthorsPage = ({ setSearchBarDisplay }) => {
         });
 
         const allAuthors = [...authorsByName.values()].sort((a, b) =>
-          translateAuthorRoles(a.name).localeCompare(
-            translateAuthorRoles(b.name),
-          ),
+          getAuthorDisplay(a).name.localeCompare(getAuthorDisplay(b).name),
         );
 
         if (active) {
@@ -112,17 +139,21 @@ const IndexAuthorsPage = ({ setSearchBarDisplay }) => {
         </p>
       )}
 
-      {filteredAuthors.map((author) => (
-        <Link
-          to={`/ebooks/?search=${encodeURIComponent(author.name)}`}
-          key={author.name}
-        >
-          <p id="author-line">
-            {translateAuthorRoles(author.name)} ({author.birth_year ?? "?"} –{" "}
-            {author.death_year ?? "?"})
-          </p>
-        </Link>
-      ))}
+      {filteredAuthors.map((author) => {
+        const display = getAuthorDisplay(author);
+
+        return (
+          <Link
+            to={`/ebooks/?search=${encodeURIComponent(author.name)}`}
+            key={author.name}
+          >
+            <p id="author-line">
+              {display.name} ({display.birthYear ?? "?"} –{" "}
+              {display.deathYear ?? "?"})
+            </p>
+          </Link>
+        );
+      })}
     </div>
   );
 };

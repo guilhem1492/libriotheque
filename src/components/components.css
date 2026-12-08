@@ -125,6 +125,7 @@
 
 .card > img {
   box-shadow: 0px 2px 3px grey;
+  object-fit: contain;
 }
 
 /* BackButton */
