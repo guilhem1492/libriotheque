@@ -19,7 +19,11 @@ function HomePage({ setSearchBarDisplay }) {
         }
 
         const eligibleEbooks = ebooks.filter(
-          (ebook) => !ebook.authors.some((author) => author.name === "Various"),
+          (ebook) =>
+            !ebook.authors.some(
+              (author) =>
+                author.name === "Various" || author.name === "Anonymous",
+            ),
         );
         const maxStart = Math.max(0, eligibleEbooks.length - 8);
         const randomStart = Math.floor(Math.random() * (maxStart + 1));
