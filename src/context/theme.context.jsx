@@ -4,14 +4,14 @@ const ThemeContext = createContext();
 
 // CREATE A WRAPPER COMPONENT
 function ThemeProviderWrapper(props) {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState(() =>
+    localStorage.getItem("theme") === "dark" ? "dark" : "light"
+  );
 
   const toggleTheme = () => {
-    if (theme === "light") {
-      setTheme("dark");
-    } else {
-      setTheme("light");
-    }
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+    localStorage.setItem("theme", newTheme);
   };
 
   return (
