@@ -3,12 +3,14 @@ import { useState, useContext } from "react";
 import { ThemeContext } from "./../context/theme.context";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import BackButton from "../components/BackButton";
+import useHideOnScroll from "../hooks/useHideOnScroll";
 
 const SearchBar = ({ searchBarDisplay }) => {
   const [input, setInput] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const isHidden = useHideOnScroll();
 
   const handleChange = (e) => {
     setInput(e.target.value);
@@ -30,7 +32,7 @@ const SearchBar = ({ searchBarDisplay }) => {
     return null;
   } else {
     return (
-      <div className={"search-bar " + theme}>
+      <div className={"search-bar " + theme + (isHidden ? " is-hidden" : "")}>
         <BackButton />
 
         {location.pathname === "/" ? (

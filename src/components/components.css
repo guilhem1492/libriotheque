@@ -11,6 +11,18 @@
   height: 4.8rem;
   padding: 0.5rem 0;
   z-index: 1;
+  transition:
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+
+.search-bar.is-hidden {
+  transform: translateY(-100%);
+  visibility: hidden;
+}
+
+.search-bar:not(.is-hidden) {
+  transition-delay: 0s;
 }
 
 #search-container {
@@ -79,10 +91,9 @@
   text-align: left;
 }
 
-#accueil {
-  font-family: "Library3am", Arial, Helvetica, sans-serif;
-  font-size: 1.1rem;
-  text-align: left;
+#index-hidden {
+  margin: 0;
+  visibility: hidden;
 }
 
 #libriotheque-link:hover,
