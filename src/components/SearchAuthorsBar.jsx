@@ -17,7 +17,6 @@ const SearchAuthorsBar = ({ setSearchQuery }) => {
 
   return (
     <div className={"search-bar " + theme + (isHidden ? " is-hidden" : "")}>
-      <BackButton />
       <Link id="libriotheque-link" to="/">
         <h2 className="libriotheque">Libriothèque</h2>
       </Link>
