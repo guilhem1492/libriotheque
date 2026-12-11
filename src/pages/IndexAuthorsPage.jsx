@@ -5,6 +5,8 @@ import SearchAuthorsBar from "../components/SearchAuthorsBar";
 import { getBookCatalog } from "../data/catalog";
 
 const excludedAuthors = new Set(["Unknown", "Various", "Anonymous"]);
+const authorIndexScrollKey = "libriotheque-author-index-scroll";
+const authorIndexHistoryKey = "libriotheque-author-index-history";
 const roleTranslations = new Map([
   ["adapter", "Adaptateur"],
   ["annotator", "Annotateur"],
@@ -25,6 +27,12 @@ const roleTranslations = new Map([
   ["publisher", "Éditeur"],
   ["translator", "Traducteur"],
 ]);
+
+function getHistoryEntryId() {
+  return String(
+    window.history.state?.key ?? window.history.state?.idx ?? "",
+  );
+}
 
 function translateAuthorRoles(name) {
   return name.replace(/\[([^\]]+)\]/g, (annotation, role) => {
@@ -71,6 +79,28 @@ const IndexAuthorsPage = ({ setSearchBarDisplay }) => {
   useEffect(() => {
     setSearchBarDisplay("notDisplay");
   }, [setSearchBarDisplay]);
+
+  useEffect(() => {
+    if (fetching) {
+      return;
+    }
+
+    const savedScroll = sessionStorage.getItem(authorIndexScrollKey);
+    const savedHistoryIndex = sessionStorage.getItem(authorIndexHistoryKey);
+
+    sessionStorage.removeItem(authorIndexScrollKey);
+    sessionStorage.removeItem(authorIndexHistoryKey);
+
+    const currentHistoryEntryId = getHistoryEntryId();
+
+    if (
+      savedScroll !== null &&
+      savedHistoryIndex === currentHistoryEntryId &&
+      Number.isFinite(Number(savedScroll))
+    ) {
+      window.requestAnimationFrame(() => window.scrollTo(0, Number(savedScroll)));
+    }
+  }, [fetching]);
 
   useEffect(() => {
     let active = true;
@@ -147,6 +177,17 @@ const IndexAuthorsPage = ({ setSearchBarDisplay }) => {
           <Link
             to={`/ebooks/?search=${encodeURIComponent(author.name)}`}
             key={author.name}
+            onClick={() => {
+              sessionStorage.setItem(
+                authorIndexScrollKey,
+                String(window.scrollY),
+              );
+              sessionStorage.setItem(
+                authorIndexHistoryKey,
+                getHistoryEntryId(),
+              );
+              window.scrollTo(0, 0);
+            }}
           >
             <p id="author-line">
               {display.name} ({display.birthYear ?? "?"} –{" "}
