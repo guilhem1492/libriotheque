@@ -1,10 +1,7 @@
 import "./pages.css";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import {
-  getBookCatalog,
-  handleBookCoverError,
-} from "../data/catalog";
+import { getBookCatalog, handleBookCoverError } from "../data/catalog";
 
 function EbookDetailsPage({ setSearchBarDisplay }) {
   const [detailsFetching, setDetailsFetching] = useState(true);
@@ -63,17 +60,23 @@ function EbookDetailsPage({ setSearchBarDisplay }) {
             {!foundEbook.authors.length ? (
               <p></p>
             ) : (
-              <p>
-                {foundEbook.authors[0].name} (
-                {!foundEbook.authors[0].birth_year
-                  ? "?"
-                  : foundEbook.authors[0].birth_year}{" "}
-                –{" "}
-                {!foundEbook.authors[0].death_year
-                  ? "?"
-                  : foundEbook.authors[0].death_year}
-                )
-              </p>
+              <Link
+                to={`/ebooks/?search=${encodeURIComponent(
+                  foundEbook.authors[0].name,
+                )}`}
+              >
+                <p id="author-line">
+                  {foundEbook.authors[0].name} (
+                  {!foundEbook.authors[0].birth_year
+                    ? "?"
+                    : foundEbook.authors[0].birth_year}{" "}
+                  –{" "}
+                  {!foundEbook.authors[0].death_year
+                    ? "?"
+                    : foundEbook.authors[0].death_year}
+                  )
+                </p>
+              </Link>
             )}
 
             {!foundEbook.translators.length ? (

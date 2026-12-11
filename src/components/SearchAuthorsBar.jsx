@@ -2,7 +2,6 @@ import "./components.css";
 import { useState, useContext } from "react";
 import { ThemeContext } from "../context/theme.context";
 import { Link } from "react-router-dom";
-import BackButton from "../components/BackButton";
 import useHideOnScroll from "../hooks/useHideOnScroll";
 
 const SearchAuthorsBar = ({ setSearchQuery }) => {
