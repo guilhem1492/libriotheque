@@ -1,6 +1,6 @@
 # Libriothèque
 
-Bibliothèque numérique proposant plus de 4 000 ebooks gratuits en français. Vous pouvez rechercher un livre par son titre ou le nom d’un auteur. Les ebooks sont disponibles en trois formats : HTML, EPUB et MOBI. L’application est conçue pour tous les écrans, du mobile au PC.
+Bibliothèque numérique proposant plus de 4 000 ebooks gratuits en français. Vous pouvez rechercher un livre numérique par son titre ou le nom d’un auteur. Un index affiche la liste des auteurs. Les ebooks sont disponibles en trois formats : HTML, EPUB et MOBI. L’application est conçue pour tous les écrans, du mobile au PC.
 
 # Démo
 
@@ -10,7 +10,8 @@ https://guilhem1492.github.io/libriotheque
 
 # Stack technique
 
-React, JavaScript, Vite, HTML5 et CSS3.
+React 19.3.1 ; Vite 8.4.3 ; Node.js 26.15.0 ;
+JavaScript, HTML5 et CSS3.
 
 # Catalogue local
 
