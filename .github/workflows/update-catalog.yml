@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out app source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: guilhem
           path: source
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 26.15.0
 
       - name: Refresh catalog from Gutendex
         working-directory: source
@@ -41,7 +41,7 @@ jobs:
           fi
 
       - name: Check out GitHub Pages
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: gh-pages
           path: pages
