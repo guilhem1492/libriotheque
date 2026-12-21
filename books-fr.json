@@ -21739,8 +21739,8 @@
       "authors": [
         {
           "name": "F.-R. de (Fr.-Richard) Tussac",
-          "birth_year": 1786,
-          "death_year": 1827
+          "birth_year": 1751,
+          "death_year": 1837
         }
       ],
       "translators": [],
@@ -83512,6 +83512,195 @@
         "application/epub+zip": "https://www.gutenberg.org/ebooks/79839.epub.images",
         "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/79839.kindle.images",
         "image/jpeg": "https://www.gutenberg.org/cache/epub/79839/pg79839.cover.medium.jpg"
+      }
+    },
+    {
+      "id": 79986,
+      "title": "L'étreinte du passé",
+      "authors": [
+        {
+          "name": "Henri Ardel",
+          "birth_year": 1863,
+          "death_year": 1938
+        }
+      ],
+      "translators": [],
+      "formats": {
+        "text/html": "https://www.gutenberg.org/ebooks/79986.html.images",
+        "application/epub+zip": "https://www.gutenberg.org/ebooks/79986.epub.images",
+        "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/79986.kindle.images",
+        "image/jpeg": "https://www.gutenberg.org/cache/epub/79986/pg79986.cover.medium.jpg"
+      }
+    },
+    {
+      "id": 79987,
+      "title": "Joug d'amour",
+      "authors": [
+        {
+          "name": "Brada",
+          "birth_year": 1850,
+          "death_year": 1938
+        }
+      ],
+      "translators": [],
+      "formats": {
+        "text/html": "https://www.gutenberg.org/ebooks/79987.html.images",
+        "application/epub+zip": "https://www.gutenberg.org/ebooks/79987.epub.images",
+        "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/79987.kindle.images",
+        "image/jpeg": "https://www.gutenberg.org/cache/epub/79987/pg79987.cover.medium.jpg"
+      }
+    },
+    {
+      "id": 79988,
+      "title": "Yvonne et Pijallet",
+      "authors": [
+        {
+          "name": "Léon Werth",
+          "birth_year": 1878,
+          "death_year": 1955
+        }
+      ],
+      "translators": [],
+      "formats": {
+        "text/html": "https://www.gutenberg.org/ebooks/79988.html.images",
+        "application/epub+zip": "https://www.gutenberg.org/ebooks/79988.epub.images",
+        "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/79988.kindle.images",
+        "image/jpeg": "https://www.gutenberg.org/cache/epub/79988/pg79988.cover.medium.jpg"
+      }
+    },
+    {
+      "id": 79992,
+      "title": "Documents scientifiques de la mission Tilho (1906-1909), Tome 2",
+      "authors": [
+        {
+          "name": "Mission Tilho",
+          "birth_year": null,
+          "death_year": null
+        },
+        {
+          "name": "Audoin, Antoine Gontran, 1874-1931 [Contributor]",
+          "birth_year": null,
+          "death_year": null
+        },
+        {
+          "name": "France. Ministère des colonies [Contributor]",
+          "birth_year": null,
+          "death_year": null
+        },
+        {
+          "name": "Germain, Louis, 1878-1942 [Contributor]",
+          "birth_year": null,
+          "death_year": null
+        },
+        {
+          "name": "Lauzanne, André-Joseph-Marie, 1879-1970 [Contributor]",
+          "birth_year": null,
+          "death_year": null
+        },
+        {
+          "name": "Mikael [Contributor] Lybeck",
+          "birth_year": null,
+          "death_year": null
+        },
+        {
+          "name": "Marre, Francis, 1874- [Contributor]",
+          "birth_year": null,
+          "death_year": null
+        },
+        {
+          "name": "Pierre Ponson du [Contributor] Terrail",
+          "birth_year": null,
+          "death_year": null
+        },
+        {
+          "name": "Tilho, Jean, 1875-1956 [Contributor]",
+          "birth_year": null,
+          "death_year": null
+        },
+        {
+          "name": "Vignon, Pierre Stéphane, 1879-1968 [Contributor]",
+          "birth_year": null,
+          "death_year": null
+        }
+      ],
+      "translators": [],
+      "formats": {
+        "text/html": "https://www.gutenberg.org/ebooks/79992.html.images",
+        "application/epub+zip": "https://www.gutenberg.org/ebooks/79992.epub.images",
+        "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/79992.kindle.images",
+        "image/jpeg": "https://www.gutenberg.org/cache/epub/79992/pg79992.cover.medium.jpg"
+      }
+    },
+    {
+      "id": 79997,
+      "title": "Sur un cargo",
+      "authors": [
+        {
+          "name": "Jean-Richard Bloch",
+          "birth_year": null,
+          "death_year": null
+        }
+      ],
+      "translators": [],
+      "formats": {
+        "text/html": "https://www.gutenberg.org/ebooks/79997.html.images",
+        "application/epub+zip": "https://www.gutenberg.org/ebooks/79997.epub.images",
+        "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/79997.kindle.images",
+        "image/jpeg": "https://www.gutenberg.org/cache/epub/79997/pg79997.cover.medium.jpg"
+      }
+    },
+    {
+      "id": 79998,
+      "title": "De l'origine du langage",
+      "authors": [
+        {
+          "name": "Ernest Renan",
+          "birth_year": 1823,
+          "death_year": 1892
+        }
+      ],
+      "translators": [],
+      "formats": {
+        "text/html": "https://www.gutenberg.org/ebooks/79998.html.images",
+        "application/epub+zip": "https://www.gutenberg.org/ebooks/79998.epub.images",
+        "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/79998.kindle.images",
+        "image/jpeg": "https://www.gutenberg.org/cache/epub/79998/pg79998.cover.medium.jpg"
+      }
+    },
+    {
+      "id": 79999,
+      "title": "Louis XIV",
+      "authors": [
+        {
+          "name": "Louis Bertrand",
+          "birth_year": 1866,
+          "death_year": 1941
+        }
+      ],
+      "translators": [],
+      "formats": {
+        "text/html": "https://www.gutenberg.org/ebooks/79999.html.images",
+        "application/epub+zip": "https://www.gutenberg.org/ebooks/79999.epub.images",
+        "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/79999.kindle.images",
+        "image/jpeg": "https://www.gutenberg.org/cache/epub/79999/pg79999.cover.medium.jpg"
+      }
+    },
+    {
+      "id": 80002,
+      "title": "Qu'est-ce qu'une banque",
+      "authors": [
+        {
+          "name": "Raphaël-Georges Lévy",
+          "birth_year": null,
+          "death_year": null
+        }
+      ],
+      "translators": [],
+      "formats": {
+        "text/html": "https://www.gutenberg.org/ebooks/80002.html.images",
+        "application/epub+zip": "https://www.gutenberg.org/ebooks/80002.epub.images",
+        "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/80002.kindle.images",
+        "image/jpeg": "https://www.gutenberg.org/cache/epub/80002/pg80002.cover.medium.jpg"
       }
     }
   ]
